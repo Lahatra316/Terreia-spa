@@ -76,7 +76,7 @@ export default function Footer() {
                 <MapPin className="w-[18px] h-[18px] text-primary shrink-0 mt-0.5" />
                 <div>
                   <p className="font-label-md text-label-md text-on-surface font-semibold">Sanctuaire d'Ivato</p>
-                  <p>Ivato, Antananarivo 105, Madagascar</p>
+                  <p>Ivato, Antananarivo 101, Madagascar</p>
                 </div>
               </div>
               <div className="flex items-center gap-space-xs pt-1">
