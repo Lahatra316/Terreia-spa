@@ -88,14 +88,14 @@ export default function ContactInfoSidebar() {
         <div className="space-y-2 pt-1 font-body-sm text-body-sm">
           <div className="flex items-center justify-between py-2 bg-surface-container-low px-3 rounded-lg">
             <span className="text-on-surface font-medium">Lundi – Mercredi</span>
-            <span className="text-tertiary">09h00 – 21h00</span>
+            <span className="text-tertiary">09h00 – 20h30</span>
           </div>
           <div className="flex items-center justify-between py-2 bg-secondary-container/40 px-3 rounded-lg">
             <div className="flex items-center gap-1.5">
               <Moon className="w-4 h-4 text-secondary" />
               <span className="text-on-surface font-semibold">Jeudi Nocturne</span>
             </div>
-            <span className="text-on-secondary-container font-semibold">09h00 – 23h00</span>
+            <span className="text-on-secondary-container font-semibold">09h00 – 20h30</span>
           </div>
           <div className="flex items-center justify-between py-2 bg-surface-container-low px-3 rounded-lg">
             <span className="text-on-surface font-medium">Vendredi – Dimanche</span>

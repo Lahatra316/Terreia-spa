@@ -69,7 +69,7 @@ export default function Footer() {
                 <Clock className="w-[18px] h-[18px] text-primary shrink-0 mt-0.5" />
                 <div>
                   <p className="font-label-md text-label-md text-on-surface font-semibold">Ouvert 7 jours sur 7</p>
-                  <p>Lundi – Dimanche : 09h00 – 21h00</p>
+                  <p>Lundi – Dimanche : 07h00 – 20h30</p>
                 </div>
               </div>
               <div className="flex items-start gap-space-xs">
