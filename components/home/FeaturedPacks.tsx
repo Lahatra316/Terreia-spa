@@ -31,7 +31,7 @@ export default function FeaturedPacks() {
                 </p>
               </div>
               <div className="flex items-baseline gap-2 py-4 border-y border-outline-variant/30">
-                <span className="font-display-lg text-[42px] leading-tight text-primary font-headline-md">140€</span>
+                <span className="font-display-lg text-[42px] leading-tight text-primary font-headline-md">125 000 Ar</span>
                 <span className="font-body-sm text-body-sm text-tertiary">/ personne • Tout inclus</span>
               </div>
               <div className="space-y-3 pt-2">
@@ -71,7 +71,7 @@ export default function FeaturedPacks() {
                 </p>
               </div>
               <div className="flex items-baseline gap-2 py-4 border-y border-outline-variant/40">
-                <span className="font-display-lg text-[42px] leading-tight text-primary font-headline-md">260€</span>
+                <span className="font-display-lg text-[42px] leading-tight text-primary font-headline-md">140 000 Ar</span>
                 <span className="font-body-sm text-body-sm text-tertiary">/ pour 2 personnes • Clé en main</span>
               </div>
               <div className="space-y-3 pt-2">

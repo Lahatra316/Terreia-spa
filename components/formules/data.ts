@@ -102,7 +102,7 @@ export const packs: Pack[] = [
     id: "duo-gourmandise",
     type: "duo",
     title: "Duo Bien-être & Gourmandise",
-    price: "390€",
+    price: "150 000 Ar",
     duration: "4h00",
     categoryLabel: "Festin Sensoriel",
     description: "La quintessence de l'art de vivre : thermes, massage d'exception et déjeuner bistronomique Terreia Saveur.",
