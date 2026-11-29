@@ -20,7 +20,7 @@ function getResendClient() {
 
 function getEmailConfig() {
   const to = process.env.EMAIL_TO;
-  const from = process.env.EMAIL_FROM || 'Terreia Spa <onboarding@resend.dev>';
+  const from = process.env.EMAIL_FROM || 'Terreia Spa <rakotolahatra7@gmail.com>';
 
   if (!to) {
     throw new Error('Configuration manquante : EMAIL_TO.');
