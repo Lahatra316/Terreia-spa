@@ -51,7 +51,7 @@ export const treatments: Treatment[] = [
     time: "60 minutes",
     categoryName: "Soins du Corps",
     title: "Massage Relaxant aux Huiles Précieuses",
-    price: "85 €",
+    price: "60 000 Ar",
     description: "Mélange d'argan tiédi et de petit-grain bigarade. Décontraction musculaire complète et apaisement des tensions dorsales.",
   },
   {
@@ -63,7 +63,7 @@ export const treatments: Treatment[] = [
     time: "75 minutes",
     categoryName: "Soins du Corps",
     title: "Massage Sur-Mesure Holistique",
-    price: "110 €",
+    price: "70 000 Ar",
     description: "Diagnostic postural préalable de 15 minutes. Choix guidé des synergies aromatiques et pression modulée par votre praticien dédié.",
   },
   {
@@ -124,7 +124,7 @@ export const treatments: Treatment[] = [
     time: "Accès libre",
     categoryName: "Espaces Thermaux",
     title: "Bain aux Pétales & Élixirs",
-    price: "70 €",
+    price: "350 000 Ar",
     description: "Immersion solitaire ou en duo dans une cuve de grès taillée, parsemée de boutons de roses de mai et infusée au lait d'avoine soyeux.",
   },
   {
