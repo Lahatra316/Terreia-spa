@@ -1,11 +1,8 @@
-// app/actions.tsx
 'use server';
 
 import { Resend } from 'resend';
-import { NotificationEmail } from '@/emails/NotificationEmail';
 import * as React from 'react';
-
-const resend = new Resend(process.env.RESEND_API_KEY);
+import { NotificationEmail } from '@/emails/NotificationEmail';
 
 export type ActionState = {
   success: boolean;
@@ -13,198 +10,219 @@ export type ActionState = {
   error?: string;
 } | null;
 
-export async function submitForm(prevState: ActionState, formData: FormData): Promise<ActionState> {
-  const type = formData.get('type') as string || 'Newsletter';
-  const name = formData.get('name') as string || 'Inconnu';
-  const email = formData.get('email') as string;
-  const message = formData.get('message') as string | undefined;
-  const phone = formData.get('phone') as string | undefined;
+function getResendClient() {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    throw new Error('Configuration manquante : RESEND_API_KEY.');
+  }
+  return new Resend(apiKey);
+}
 
-  if (!email || !email.includes('@')) {
+function getEmailConfig() {
+  const to = process.env.EMAIL_TO;
+  const from = process.env.EMAIL_FROM || 'Terreia Spa <onboarding@resend.dev>';
+
+  if (!to) {
+    throw new Error('Configuration manquante : EMAIL_TO.');
+  }
+
+  return { to, from };
+}
+
+function getText(formData: FormData, key: string): string {
+  const value = formData.get(key);
+  return typeof value === 'string' ? value.trim() : '';
+}
+
+function isValidEmail(email: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+async function sendNotificationEmail({
+  subject,
+  props,
+}: {
+  subject: string;
+  props: React.ComponentProps<typeof NotificationEmail>;
+}): Promise<ActionState> {
+  try {
+    const resend = getResendClient();
+    const { to, from } = getEmailConfig();
+
+    const { data, error } = await resend.emails.send({
+      from,
+      to: [to],
+      replyTo: props.email,
+      subject,
+      react: React.createElement(NotificationEmail, props),
+    });
+
+    if (error) {
+      console.error('Resend a retourné une erreur :', error);
+      return {
+        success: false,
+        error: `L'envoi de l'email a échoué : ${error.message || 'Erreur du service email.'}`,
+      };
+    }
+
+    console.info('Email envoyé avec Resend. ID :', data?.id);
+    return { success: true, message: 'Votre demande a bien été envoyée !' };
+  } catch (err) {
+    console.error('Erreur lors de l’envoi de notification :', err);
+    const message = err instanceof Error ? err.message : 'Erreur inconnue';
+    return {
+      success: false,
+      error: `Impossible d'envoyer la demande. ${message}`,
+    };
+  }
+}
+
+export async function submitForm(
+  _prevState: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const type = getText(formData, 'type') || 'Newsletter';
+  const name = getText(formData, 'name') || 'Inconnu';
+  const email = getText(formData, 'email');
+  const message = getText(formData, 'message');
+  const phone = getText(formData, 'phone');
+
+  if (!isValidEmail(email)) {
     return { success: false, error: 'Veuillez fournir une adresse email valide.' };
   }
 
-  try {
-    const { error } = await resend.emails.send({
-      from: process.env.EMAIL_FROM || 'Terreia Spa <onboarding@resend.dev>',
-      to: [process.env.EMAIL_TO || 'ton-adresse-email@exemple.com'],
-      subject: `Nouvelle demande : ${type}`,
-      react: <NotificationEmail type={type} name={name} email={email} message={message} phone={phone} />,
-    });
-
-    if (error) {
-      console.error('Erreur Resend (submitForm):', error);
-      return { success: false, error: 'Une erreur est survenue lors de l\'envoi.' };
-    }
-
-    return { success: true, message: 'Votre demande a bien été envoyée !' };
-  } catch (error) {
-    console.error('Erreur serveur (submitForm):', error);
-    return { success: false, error: 'Une erreur inattendue est survenue.' };
-  }
+  return sendNotificationEmail({
+    subject: `Nouvelle demande : ${type}`,
+    props: { type, name, email, message, phone },
+  });
 }
 
-export async function submitReservation(prevState: ActionState, formData: FormData): Promise<ActionState> {
-  const name = formData.get('name') as string;
-  const email = formData.get('email') as string;
-  const phone = formData.get('phone') as string | undefined;
-  const treatmentName = formData.get('treatmentName') as string;
-  const treatmentPrice = formData.get('treatmentPrice') as string;
-  const preferredDate = formData.get('preferredDate') as string | undefined;
-  const itemType = formData.get('itemType') as string || 'Prestation';
+export async function submitReservation(
+  _prevState: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const name = getText(formData, 'name');
+  const email = getText(formData, 'email');
+  const phone = getText(formData, 'phone');
+  const treatmentName = getText(formData, 'treatmentName');
+  const treatmentPrice = getText(formData, 'treatmentPrice');
+  const preferredDate = getText(formData, 'preferredDate');
+  const itemType = getText(formData, 'itemType') || 'Prestation';
+  const time = getText(formData, 'time');
+  const guests = getText(formData, 'guests');
+  const message = getText(formData, 'message');
 
-  if (!email || !name || !treatmentName) {
-    return { success: false, error: 'Veuillez remplir les champs obligatoires (Nom, Email).' };
+  if (!name || !treatmentName || !preferredDate || !isValidEmail(email)) {
+    return {
+      success: false,
+      error: 'Veuillez vérifier les champs obligatoires (nom, email, prestation et date).',
+    };
   }
 
-  try {
-    const { error } = await resend.emails.send({
-      from: process.env.EMAIL_FROM || 'Terreia Spa <onboarding@resend.dev>',
-      to: [process.env.EMAIL_TO || 'ton-adresse-email@exemple.com'],
-      subject: `Nouvelle réservation de ${itemType.toLowerCase()} : ${treatmentName}`,
-      react: <NotificationEmail 
-        type={`Réservation de ${itemType.toLowerCase()}`} 
-        name={name} 
-        email={email} 
-        phone={phone} 
-        treatmentName={treatmentName} 
-        treatmentPrice={treatmentPrice} 
-        preferredDate={preferredDate} 
-        itemType={itemType}
-      />,
-    });
+  const dateAndTime = [preferredDate, time].filter(Boolean).join(' à ');
+  const guestInfo = guests ? ` (${guests} personne(s))` : '';
+  const fullDate = dateAndTime ? `${dateAndTime}${guestInfo}` : undefined;
 
-    if (error) {
-      console.error('Erreur Resend (submitReservation):', error);
-      return { success: false, error: 'Une erreur est survenue lors de l\'envoi de la réservation.' };
-    }
-
-    return { success: true, message: 'Votre demande de réservation a bien été envoyée !' };
-  } catch (error) {
-    console.error('Erreur serveur (submitReservation):', error);
-    return { success: false, error: 'Une erreur inattendue est survenue.' };
-  }
+  return sendNotificationEmail({
+    subject: `Nouvelle réservation : ${treatmentName}`,
+    props: {
+      type: `Réservation de ${itemType.toLowerCase()}`,
+      name,
+      email,
+      phone,
+      treatmentName,
+      treatmentPrice,
+      preferredDate: fullDate,
+      itemType,
+      message,
+    },
+  });
 }
 
-export async function submitBespokeRequest(prevState: ActionState, formData: FormData): Promise<ActionState> {
-  const firstName = formData.get('firstName') as string;
-  const lastName = formData.get('lastName') as string;
-  const email = formData.get('email') as string;
-  const phone = formData.get('phone') as string | undefined;
-  const eventType = formData.get('eventType') as string;
-  const guestCount = formData.get('guestCount') as string;
-  const message = formData.get('message') as string | undefined;
+export async function submitBespokeRequest(
+  _prevState: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const firstName = getText(formData, 'firstName');
+  const lastName = getText(formData, 'lastName');
+  const email = getText(formData, 'email');
+  const phone = getText(formData, 'phone');
+  const eventType = getText(formData, 'eventType');
+  const guestCount = getText(formData, 'guestCount');
+  const message = getText(formData, 'message');
+  const name = `${firstName} ${lastName}`.trim();
 
-  const name = `${firstName} ${lastName}`;
-
-  if (!email || !name) {
-    return { success: false, error: 'Veuillez remplir les champs obligatoires.' };
+  if (!firstName || !lastName || !isValidEmail(email)) {
+    return { success: false, error: 'Veuillez remplir les champs obligatoires avec un email valide.' };
   }
 
-  try {
-    const { error } = await resend.emails.send({
-      from: process.env.EMAIL_FROM || 'Terreia Spa <onboarding@resend.dev>',
-      to: [process.env.EMAIL_TO || 'ton-adresse-email@exemple.com'],
-      subject: `Nouvelle demande sur-mesure : ${eventType}`,
-      react: <NotificationEmail 
-        type="Demande sur-mesure" 
-        name={name} 
-        email={email} 
-        phone={phone} 
-        eventType={eventType}
-        guestCount={guestCount}
-        message={message} 
-      />,
-    });
-
-    if (error) {
-      console.error('Erreur Resend (submitBespokeRequest):', error);
-      return { success: false, error: 'Une erreur est survenue lors de l\'envoi.' };
-    }
-
-    return { success: true, message: 'Votre demande a bien été transmise à notre Concierge Bien-Être.' };
-  } catch (error) {
-    console.error('Erreur serveur (submitBespokeRequest):', error);
-    return { success: false, error: 'Une erreur inattendue est survenue.' };
-  }
+  return sendNotificationEmail({
+    subject: `Nouvelle demande sur-mesure : ${eventType || 'Événement'}`,
+    props: {
+      type: 'Demande sur-mesure',
+      name,
+      email,
+      phone,
+      eventType,
+      guestCount,
+      message,
+    },
+  });
 }
 
-export async function submitTableReservation(prevState: ActionState, formData: FormData): Promise<ActionState> {
-  const type = formData.get('type') as string || 'Réservation de Table';
-  const name = formData.get('name') as string;
-  const email = formData.get('email') as string;
-  const date = formData.get('date') as string;
-  const time = formData.get('time') as string;
-  const guests = formData.get('guests') as string;
-  const message = formData.get('message') as string | undefined;
+export async function submitTableReservation(
+  _prevState: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const type = getText(formData, 'type') || 'Réservation de Table';
+  const name = getText(formData, 'name');
+  const email = getText(formData, 'email');
+  const date = getText(formData, 'date');
+  const time = getText(formData, 'time');
+  const guests = getText(formData, 'guests');
+  const message = getText(formData, 'message');
 
-  if (!email || !name || !date || !time) {
-    return { success: false, error: 'Veuillez remplir les champs obligatoires.' };
+  if (!name || !isValidEmail(email) || !date || !time) {
+    return { success: false, error: 'Veuillez remplir les champs obligatoires avec un email valide.' };
   }
 
-  try {
-    const { error } = await resend.emails.send({
-      from: process.env.EMAIL_FROM || 'Terreia Spa <onboarding@resend.dev>',
-      to: [process.env.EMAIL_TO || 'ton-adresse-email@exemple.com'],
-      subject: `Nouvelle demande : ${type} le ${date}`,
-      react: <NotificationEmail 
-        type={type} 
-        name={name} 
-        email={email} 
-        message={message} 
-        preferredDate={`${date} à ${time} (${guests} personne(s))`} 
-      />,
-    });
-
-    if (error) {
-      console.error('Erreur Resend (submitTableReservation):', error);
-      return { success: false, error: 'Une erreur est survenue lors de l\'envoi.' };
-    }
-
-    return { success: true, message: 'Votre demande de table a bien été envoyée !' };
-  } catch (error) {
-    console.error('Erreur serveur (submitTableReservation):', error);
-    return { success: false, error: 'Une erreur inattendue est survenue.' };
-  }
+  return sendNotificationEmail({
+    subject: `Nouvelle demande : ${type} le ${date}`,
+    props: {
+      type,
+      name,
+      email,
+      message,
+      preferredDate: `${date} à ${time}${guests ? ` (${guests} personne(s))` : ''}`,
+    },
+  });
 }
 
-// 5. Action pour la page Contact
-export async function submitContactMessage(prevState: ActionState, formData: FormData): Promise<ActionState> {
-  const name = formData.get('name') as string;
-  const email = formData.get('email') as string;
-  const phone = formData.get('phone') as string | undefined;
-  const contactReason = formData.get('contactReason') as string;
-  const callbackTime = formData.get('callbackTime') as string;
-  const message = formData.get('message') as string | undefined;
+export async function submitContactMessage(
+  _prevState: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const name = getText(formData, 'name');
+  const email = getText(formData, 'email');
+  const phone = getText(formData, 'phone');
+  const contactReason = getText(formData, 'contactReason');
+  const callbackTime = getText(formData, 'callbackTime');
+  const message = getText(formData, 'message');
 
-  if (!email || !name) {
-    return { success: false, error: 'Veuillez remplir les champs obligatoires.' };
+  if (!name || !isValidEmail(email)) {
+    return { success: false, error: 'Veuillez remplir les champs obligatoires avec un email valide.' };
   }
 
-  try {
-    const { error } = await resend.emails.send({
-      from: process.env.EMAIL_FROM || 'Terreia Spa <onboarding@resend.dev>',
-      to: [process.env.EMAIL_TO || 'ton-adresse-email@exemple.com'],
-      subject: `Nouveau message de la conciergerie : ${contactReason}`,
-      react: <NotificationEmail 
-        type="Message Conciergerie" 
-        name={name} 
-        email={email} 
-        phone={phone} 
-        contactReason={contactReason}
-        callbackTime={callbackTime}
-        message={message} 
-      />,
-    });
-
-    if (error) {
-      console.error('Erreur Resend (submitContactMessage):', error);
-      return { success: false, error: 'Une erreur est survenue lors de l\'envoi.' };
-    }
-
-    return { success: true, message: 'Votre message est parvenu à l\'intendance de Terreia. Un majordome de bain vous contactera sans délai.' };
-  } catch (error) {
-    console.error('Erreur serveur (submitContactMessage):', error);
-    return { success: false, error: 'Une erreur inattendue est survenue.' };
-  }
+  return sendNotificationEmail({
+    subject: `Nouveau message de la conciergerie : ${contactReason || 'Contact'}`,
+    props: {
+      type: 'Message Conciergerie',
+      name,
+      email,
+      phone,
+      contactReason,
+      callbackTime,
+      message,
+    },
+  });
 }

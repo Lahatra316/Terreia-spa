@@ -1,6 +1,13 @@
-// emails/NotificationEmail.tsx
 import * as React from 'react';
-import { Html, Body, Container, Text, Heading, Hr, Section } from '@react-email/components';
+import {
+  Html,
+  Body,
+  Container,
+  Text,
+  Heading,
+  Hr,
+  Section,
+} from '@react-email/components';
 
 interface NotificationEmailProps {
   type: string;
@@ -14,25 +21,47 @@ interface NotificationEmailProps {
   eventType?: string;
   guestCount?: string;
   itemType?: string;
-  contactReason?: string; // <-- NOUVEAU
-  callbackTime?: string;  // <-- NOUVEAU
+  contactReason?: string;
+  callbackTime?: string;
 }
 
-export const NotificationEmail: React.FC<Readonly<NotificationEmailProps>> = ({
-  type, name, email, phone, message, treatmentName, treatmentPrice, preferredDate, eventType, guestCount, itemType, contactReason, callbackTime
+const safeValue = (value?: string) => value?.trim() || '';
+
+export const NotificationEmail: React.FC<
+  Readonly<NotificationEmailProps>
+> = ({
+  type,
+  name,
+  email,
+  phone,
+  message,
+  treatmentName,
+  treatmentPrice,
+  preferredDate,
+  eventType,
+  guestCount,
+  itemType,
+  contactReason,
+  callbackTime,
 }) => (
   <Html lang="fr">
     <Body style={main}>
       <Container style={container}>
         <Heading style={heading}>Nouvelle demande : {type}</Heading>
-        <Text style={text}>Une nouvelle action a été effectuée sur le site Terreia Spa.</Text>
+        <Text style={intro}>
+          Une nouvelle demande a été envoyée depuis le site Terreia Spa.
+        </Text>
         <Hr style={hr} />
+
         <Section>
           <Text style={label}>Nom :</Text>
-          <Text style={value}>{name}</Text>
+          <Text style={value}>{safeValue(name) || 'Non renseigné'}</Text>
+
           <Text style={label}>Email :</Text>
-          <Text style={value}>{email}</Text>
-          
+          <Text style={value}>
+            <a href={`mailto:${email}`} style={link}>{email}</a>
+          </Text>
+
           {phone && (
             <>
               <Text style={label}>Téléphone :</Text>
@@ -53,17 +82,19 @@ export const NotificationEmail: React.FC<Readonly<NotificationEmailProps>> = ({
               <Text style={value}>{callbackTime}</Text>
             </>
           )}
-          
+
           {treatmentName && (
             <>
               <Text style={label}>{itemType || 'Prestation'} réservé(e) :</Text>
-              <Text style={value}>{treatmentName} ({treatmentPrice})</Text>
+              <Text style={value}>
+                {treatmentName}{treatmentPrice ? ` (${treatmentPrice})` : ''}
+              </Text>
             </>
           )}
 
           {preferredDate && (
             <>
-              <Text style={label}>Date souhaitée :</Text>
+              <Text style={label}>Date / créneau souhaité :</Text>
               <Text style={value}>{preferredDate}</Text>
             </>
           )}
@@ -84,11 +115,12 @@ export const NotificationEmail: React.FC<Readonly<NotificationEmailProps>> = ({
 
           {message && (
             <>
-              <Text style={label}>Message / Détails :</Text>
+              <Text style={label}>Message / détails :</Text>
               <Text style={value}>{message}</Text>
             </>
           )}
         </Section>
+
         <Hr style={hr} />
         <Text style={footer}>L'équipe Terreia Spa</Text>
       </Container>
@@ -96,11 +128,51 @@ export const NotificationEmail: React.FC<Readonly<NotificationEmailProps>> = ({
   </Html>
 );
 
-const main = { backgroundColor: '#fcf9f8', fontFamily: 'Arial, sans-serif' };
-const container = { backgroundColor: '#ffffff', margin: '0 auto', padding: '20px', borderRadius: '8px', maxWidth: '600px' };
-const heading = { fontSize: '24px', color: '#466648', marginBottom: '20px' };
-const text = { fontSize: '16px', color: '#1b1c1c', lineHeight: '1.5' };
-const label = { fontSize: '14px', color: '#625e52', fontWeight: 'bold', marginBottom: '4px' };
-const value = { fontSize: '16px', color: '#1b1c1c', marginTop: '0', marginBottom: '16px' };
-const hr = { borderColor: '#e4e2e1', margin: '20px 0' };
-const footer = { fontSize: '12px', color: '#888', textAlign: 'center' as const, marginTop: '20px' };
+const main = {
+  backgroundColor: '#fcf9f8',
+  fontFamily: 'Arial, sans-serif',
+};
+const container = {
+  backgroundColor: '#ffffff',
+  margin: '0 auto',
+  padding: '24px',
+  borderRadius: '8px',
+  maxWidth: '600px',
+};
+const heading = {
+  fontSize: '24px',
+  color: '#1b2b20',
+  marginBottom: '20px',
+};
+const intro = {
+  fontSize: '16px',
+  color: '#1b1c1c',
+  lineHeight: '1.5',
+};
+const label = {
+  fontSize: '14px',
+  color: '#625e52',
+  fontWeight: 'bold' as const,
+  marginBottom: '4px',
+};
+const value = {
+  fontSize: '16px',
+  color: '#1b1c1c',
+  marginTop: '0',
+  marginBottom: '16px',
+  lineHeight: '1.5',
+};
+const link = {
+  color: '#466648',
+  textDecoration: 'underline',
+};
+const hr = {
+  borderColor: '#e4e2e1',
+  margin: '20px 0',
+};
+const footer = {
+  fontSize: '12px',
+  color: '#888',
+  textAlign: 'center' as const,
+  marginTop: '20px',
+};
