@@ -19,7 +19,7 @@ export default function PackBookingModal({ isOpen, onClose, pack }: ModalProps) 
 
   // Calcul du prix dynamique
   const basePrice = parseInt(pack.price.replace(/\D/g, ''), 10);
-  const finalPrice = isDuo ? basePrice + 120 : basePrice;
+  const finalPrice = isDuo ? basePrice + 5000 : basePrice;
   const priceDisplay = `${finalPrice}Ar`;
 
   useEffect(() => {
@@ -165,7 +165,7 @@ export default function PackBookingModal({ isOpen, onClose, pack }: ModalProps) 
                     <input type="hidden" name="treatmentName" value={pack.title} />
                     <input type="hidden" name="itemType" value="Pack" />
                     <input type="hidden" name="treatmentPrice" value={priceDisplay} />
-                    <input type="hidden" name="isDuo" value={isDuo ? "Oui (+120Ar)" : "Non"} />
+                    <input type="hidden" name="isDuo" value={isDuo ? "Oui (+5000Ar)" : "Non"} />
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
