@@ -63,7 +63,7 @@ export default function PacksSection() {
               <span className="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-semibold">Moments Complices</span>
               <h3 className="font-headline-sm text-headline-sm text-on-surface">Vous venez à deux ? Nos Suites Duo vous attendent.</h3>
               <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">
-                Duo Complicité (260€), Duo Évasion (320€) ou formule Gourmandise (390€) avec salon thermal privatisé.
+                Duo Complicité (125 000 Ar), Duo Évasion (140 000 Ar) ou formule Gourmandise (150 000 Ar) avec salon thermal privatisé.
               </p>
             </div>
           </div>
