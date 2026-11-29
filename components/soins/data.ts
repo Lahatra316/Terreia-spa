@@ -25,7 +25,7 @@ export const treatments: Treatment[] = [
     time: "90 minutes",
     categoryName: "Soins du Corps",
     title: "Rituel Signature Malgache",
-    price: "145 €",
+    price: "150 000 Ar",
     description: "Une chorégraphie d’effleurages lents et de pressions profondes rythmée par l’onction tiède de Ravintsara sauvage et de vanille bourbon. Débloque le diaphragme, réharmonise la circulation lymphatique.",
     tags: ["Huile de Ravintsara", "Points Marmas", "Relaxation Nerveuse"],
   },
@@ -39,7 +39,7 @@ export const treatments: Treatment[] = [
     time: "60 minutes",
     categoryName: "Soins du Visage",
     title: "Visage Régénérant Botanique & Quartz",
-    price: "95 €",
+    price: "65 000 Ar",
     description: "Infusion d’actifs d’immortelle corse et drainage lymphatique manuel aux rouleaux de quartz de rose froids pour un éclat immédiat et une peau repulpée.",
   },
   {
@@ -75,7 +75,7 @@ export const treatments: Treatment[] = [
     time: "45 minutes",
     categoryName: "Soins du Corps",
     title: "Gommage Savon Noir & Eucalyptus",
-    price: "65 €",
+    price: "55 000 Ar",
     description: "Exfoliation traditionnelle au gant de Kessa sur table de pierre tiède, purifie le grain de peau et stimule le renouveau cellulaire.",
   },
   {
@@ -87,7 +87,7 @@ export const treatments: Treatment[] = [
     time: "Accès 45 min • Vapeur à 48°C",
     categoryName: "Espaces Thermaux",
     title: "Hammam Traditionnel Marbré",
-    price: "35 €",
+    price: "25 000 Ar",
     description: "Chambre de vapeur imprégnée d’essences d’eucalyptus et de menthe poivrée, voûte en marbre travertin taillé et douches d'affusion tonifiantes.",
   },
   {
@@ -99,7 +99,7 @@ export const treatments: Treatment[] = [
     time: "Accès 45 min • Chaleur sèche 82°C",
     categoryName: "Espaces Thermaux",
     title: "Sauna en Bois de Cèdre Rouge",
-    price: "30 €",
+    price: "25 000 Ar",
     description: "Émanations de résine naturelle de cèdre rouge du Canada. Chaleur sèche enveloppante favorisant l'élimination des toxines et le sommeil profond.",
   },
   {
@@ -111,7 +111,7 @@ export const treatments: Treatment[] = [
     time: "40 min • 37°C",
     categoryName: "Thermes",
     title: "Jacuzzi aux Sels Minéraux",
-    price: "40 €",
+    price: "30 000 Ar",
     description: "Bain à remous enrichi au sel de la Mer Morte et magnésium biodisponible.",
   },
   {
@@ -136,7 +136,7 @@ export const treatments: Treatment[] = [
     time: "75 minutes • Groupe de 6 max",
     categoryName: "Pratiques Intérieures",
     title: "Yoga Vinyasa & Yin Restoratif",
-    price: "28 €",
+    price: "25 000 Ar",
     description: "Enchaînement fluide de postures conscientes suivi d'étirements passifs au sol avec bolsters et tisane apaisante Terreia.",
   },
   {
@@ -149,7 +149,7 @@ export const treatments: Treatment[] = [
     time: "60 minutes",
     categoryName: "Pratiques Intérieures",
     title: "Méditation & Bain Sonore",
-    price: "32 €",
+    price: "20 000 Ar",
     description: "Voyage vibratoire guidé aux bols tibétains à sept métaux et gongs de quartz. Ralentit le rythme cardiaque et apaise le flot mental.",
   },
   {
@@ -161,7 +161,7 @@ export const treatments: Treatment[] = [
     time: "60 minutes",
     categoryName: "Pratiques Intérieures",
     title: "Pilates Postural & Souffle",
-    price: "26 €",
+    price: "25 000 Ar",
     description: "Renforcement profond des muscles stabilisateurs du rachis, synchronisé sur une respiration ventrale guidée pour soulager le dos.",
   }
 ];

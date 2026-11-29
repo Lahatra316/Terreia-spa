@@ -30,7 +30,7 @@ export const menuItems: MenuItem[] = [
     ],
     description: "Distillation à la vapeur de pétales de rose fraîche de Damas, perles de chia texturées et zeste de bergamote confit à froid.",
     vertus: "régénération cutanée, harmonisation des émotions, apaisement de l'esprit.",
-    price: "6.00 €",
+    price: "30 000 Ar",
     unit: "25 cl"
   },
   {
@@ -43,7 +43,7 @@ export const menuItems: MenuItem[] = [
     ],
     description: "Fermentation de 21 jours sur socle de thé vert Sencha, bâtons de citronnelle sauvage et gingembre bleu de Madagascar.",
     vertus: "vitalité digestive, probiotiques vivants non pasteurisés.",
-    price: "7.50 €",
+    price: "37 500 Ar",
     unit: "33 cl"
   },
   {
@@ -56,7 +56,7 @@ export const menuItems: MenuItem[] = [
     ],
     description: "Lait végétal d'amandes germées maison, racine fraîche de curcuma râpée, poivre noir de Kampot, cannelle de Ceylan et filet d'agave sauvage.",
     vertus: "puissant anti-inflammatoire naturel, relaxation musculaire post-bain.",
-    price: "8.00 €",
+    price: "40 000 Ar",
     unit: "Service chaud"
   },
 
@@ -71,7 +71,7 @@ export const menuItems: MenuItem[] = [
     ],
     description: "Fleurs de camomille matricaire entière, mélisse citronnée fraîche, gousse de vanille Bourbon fendue et touches de lavande fine de Provence.",
     vertus: "détente nerveuse, idéal avant ou après le Bain Sonore.",
-    price: "7.00 €",
+    price: "8 000 Ar",
     unit: "Théière fonte"
   },
   {
@@ -84,7 +84,7 @@ export const menuItems: MenuItem[] = [
     ],
     description: "Romarin sauvage du Luberon, feuilles d'artichaut pourpre, pissenlit doré et écorce d'orange amère séchée au soleil.",
     vertus: "élimination des toxines, stimulation de la circulation lymphatique.",
-    price: "7.00 €",
+    price: "15 000 Ar",
     unit: "Théière fonte"
   },
   {
@@ -97,7 +97,7 @@ export const menuItems: MenuItem[] = [
     ],
     description: "Bourgeons argentés cueillis à l'aube, parfumés sur sept nuits consécutives au contact de fleurs de jasmin fraîches.",
     vertus: "régénération de l'ADN cellulaire, douceur veloutée inégalée.",
-    price: "8.50 €",
+    price: "8 000 Ar",
     unit: "Cérémonie Gong Fu"
   },
 
@@ -112,7 +112,7 @@ export const menuItems: MenuItem[] = [
     ],
     description: "Concombre noa pressé, céleri branche croquant, pomme granny crue, jeunes pousses d'épinard, persil plat et citron vert pressé minute.",
     vertus: "recharge immédiate en magnésium, oxygénation des tissus musculaires.",
-    price: "9.00 €",
+    price: "10 000 Ar",
     unit: "30 cl"
   },
   {
@@ -125,7 +125,7 @@ export const menuItems: MenuItem[] = [
     ],
     description: "Carotte pourpre et carotte des sables, orange sanguine de Sicile, racine de curcuma frais pressé et huile de lin première pression à froid.",
     vertus: "préparation solaire de l'épiderme, éclat du teint, soutien immunitaire.",
-    price: "9.00 €",
+    price: "10 000 Ar",
     unit: "30 cl"
   },
 
@@ -140,7 +140,7 @@ export const menuItems: MenuItem[] = [
     ],
     description: "Pulpe crue d'açaï sauvage d'Amazonie mixée aux myrtilles des sous-bois, sarrasin toasté, éclats de fèves de cacao cru Criollo et baies de goji.",
     vertus: "richesse prodigieuse en polyphénols, satiété légère et stimulante.",
-    price: "11.00 €",
+    price: "10 000 à 15 000 Ar",
     unit: "Céramique artisanale"
   },
   {
@@ -153,7 +153,7 @@ export const menuItems: MenuItem[] = [
     ],
     description: "Pain au levain naturel ancien fermenté 36h, écrasé d'avocat Hass au piment d'Espelette, graines de chanvre décortiquées et pousses fraîches de radis pourpre.",
     vertus: "acides gras essentiels oméga-3 et 9 protecteurs vasculaires.",
-    price: "12.50 €",
+    price: "12 000 à 18 000 Ar",
     unit: "Pains ancestraux"
   },
   {
@@ -166,7 +166,7 @@ export const menuItems: MenuItem[] = [
     ],
     description: "Trio de bouchées crues composées de pâte de dattes Medjool royales, purée de noisettes torréfiées doucement, graines de cardamome verte pilée et poudre de matcha.",
     vertus: "apport immédiat d'énergie lente, zéro pic glycémique.",
-    price: "6.50 €",
+    price: "10 000 à 15 000 Ar",
     unit: "Portion 3 pièces"
   },
 
@@ -182,7 +182,7 @@ export const menuItems: MenuItem[] = [
     ],
     description: "Légumes anciens rôtis au four d'argile à basse température, quinoa tricolore aux herbes du cloître, houmous soyeux de pois chiches au tahini noir, fleurs comestibles et vinaigrette vivante au vinaigre de cidre non filtré.",
     vertus: "équilibre acido-basique parfait, plénitude digestive et régénération tissulaire.",
-    price: "19.00 €",
+    price: "26 000 à 35 000 Ar",
     unit: "Plat complet"
   },
   {
@@ -195,7 +195,7 @@ export const menuItems: MenuItem[] = [
     ],
     description: "Infusion lente d'algues kombu bretonnes, champignons shiitake frais séchés, miso blanc de riz non pasteurisé, tofu soyeux bio et filaments de cébettes fraîches.",
     vertus: "renforcement de la flore intestinale, réchauffement profond de l'organisme.",
-    price: "17.00 €",
+    price: "26 000 à 35 000 Ar",
     unit: "Grand bol vapeur"
   }
 ];
