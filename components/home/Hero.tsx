@@ -51,8 +51,8 @@ export default function Hero() {
 
             {/* Titre */}
             <h1 className="font-display-lg text-display-lg text-on-surface leading-[1.1] tracking-tight text-center lg:text-left">
-              L'Art de la Quiétude & <br/>
-              <span className="italic font-display-lg font-light text-primary">Reconnexion Botanique</span>
+              Le naturel,<br/>
+              <span className="italic font-display-lg font-light text-primary">Sublimé</span>
             </h1>
           </motion.div>
 
