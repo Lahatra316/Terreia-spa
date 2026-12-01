@@ -19,7 +19,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Terreia Spa Sanctuaire | Art du Soin & Sérénité Botanique",
+  title: "Terreia Le naturel, sublimé | Art du Soin & Sérénité Botanique",
   description: "Une oasis sensorielle où s'unissent l'eau thermale millénaire, les plantes rares de Madagascar et l'harmonie des gestes holistiques ancestraux.",
 };
 

@@ -87,7 +87,7 @@ export default function Header() {
               <div className="h-4 flex items-center mt-1 overflow-hidden">
                 <AnimatePresence mode="wait">
                   <motion.span 
-                    key={isCollapsed ? activeLink.name : "Spa Sanctuaire"}
+                    key={isCollapsed ? activeLink.name : "Le naturel, sublimé"}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
@@ -96,7 +96,7 @@ export default function Header() {
                       isCollapsed ? "tracking-[0.1em] text-[9px]" : "tracking-[0.3em] text-[10px]"
                     }`}
                   >
-                    {isCollapsed ? activeLink.name : "Spa Sanctuaire"}
+                    {isCollapsed ? activeLink.name : "Le naturel, sublimé"}
                   </motion.span>
                 </AnimatePresence>
               </div>
