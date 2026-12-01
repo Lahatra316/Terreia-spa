@@ -18,7 +18,7 @@ export default function Footer() {
           <div className="space-y-space-md">
             <div className="flex flex-col">
               <span className="font-headline-sm text-headline-sm text-on-surface">Terreia</span>
-              <span className="font-label-sm text-label-sm uppercase tracking-[0.2em] text-secondary">Spa Sanctuaire</span>
+              <span className="font-label-sm text-label-sm uppercase tracking-[0.2em] text-secondary">Le naturel, sublimé</span>
             </div>
             <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
               Un havre d'apaisement absolu où la quintessence botanique rencontre l'art du soin holistique. Une parenthèse sensorielle intemporelle au cœur de Madagascar.

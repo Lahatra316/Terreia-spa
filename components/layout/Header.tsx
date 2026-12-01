@@ -76,24 +76,28 @@ export default function Header() {
         <div className="h-full px-6 lg:px-8 flex items-center justify-between relative">
           
           {/* Logo */}
-          <div className="flex items-center shrink-0 z-10 w-1/4">
+          <div className="flex items-center shrink-0 z-10 min-w-fit">
             <Link href="/" className="flex flex-col group">
-              <span className={`font-headline-md tracking-tight text-white group-hover:text-[#fcb797] transition-colors duration-300 leading-none ${
-                isCollapsed ? "text-[18px]" : "text-[24px]"
-              }`}>
+              <span
+                className={`font-headline-md tracking-tight text-white group-hover:text-[#fcb797] transition-colors duration-300 leading-none whitespace-nowrap ${
+                  isCollapsed ? "text-[18px]" : "text-[24px]"
+                }`}
+              >
                 Terreia
               </span>
-              
+
               <div className="h-4 flex items-center mt-1 overflow-hidden">
                 <AnimatePresence mode="wait">
-                  <motion.span 
+                  <motion.span
                     key={isCollapsed ? activeLink.name : "Le naturel, sublimé"}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                    className={`font-label-sm uppercase text-[#fcb797]/80 truncate max-w-[150px] ${
-                      isCollapsed ? "tracking-[0.1em] text-[9px]" : "tracking-[0.3em] text-[10px]"
+                    className={`font-label-sm uppercase text-[#fcb797]/80 whitespace-nowrap ${
+                      isCollapsed
+                        ? "tracking-[0.1em] text-[9px] max-w-[140px] truncate"
+                        : "tracking-[0.25em] text-[10px]"
                     }`}
                   >
                     {isCollapsed ? activeLink.name : "Le naturel, sublimé"}
